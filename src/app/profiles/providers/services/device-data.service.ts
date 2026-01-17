@@ -5,17 +5,23 @@ import { map, switchMap, catchError } from 'rxjs/operators';
 import { ResidentData, SubscriptionData, SensorEvent, ResidentSensorData } from '../model/device-data.model';
 import { ProviderApiServiceService } from './provider-api.service.service';
 import { environment } from '../../../../environments/environment';
+import { DemoModeService } from '../../../shared/services/demo-mode.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DeviceDataService {
   private providerService = inject(ProviderApiServiceService);
+  private demoService = inject(DemoModeService);
   private http = inject(HttpClient);
   protected basePath = environment.serverBasePath;
 
   getProvidersProfile(): Observable<any> {
     console.log('=== SERVICIO: getProvidersProfile() ===');
+    // Modo demo: retornar perfil mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getProviderProfile();
+    }
     // Usar el nuevo método que obtiene el perfil por token JWT
     return this.providerService.getMyProfile();
   }
@@ -23,6 +29,25 @@ export class DeviceDataService {
   getResidentsByProvider(providerId: number): Observable<ResidentData[]> {
     console.log('=== SERVICIO: getResidentsByProvider() ===');
     console.log('Provider ID:', providerId);
+    
+    // Modo demo: retornar residentes mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getResidents().pipe(
+        map(residents => residents.map(r => ({
+          id: r.id,
+          firstName: r.firstName,
+          lastName: r.lastName,
+          phone: r.phone,
+          address: r.direction,
+          documentNumber: r.documentNumber,
+          providerId: r.providerId,
+          userId: r.userId,
+          username: r.username,
+          password: r.password || ''
+        } as ResidentData)))
+      );
+    }
+
     const url = `${this.basePath}residents`;
     console.log('URL:', url);
     return this.http.get<ResidentData[]>(url).pipe(
@@ -34,6 +59,11 @@ export class DeviceDataService {
   }
 
   getSubscriptionByResident(residentId: number): Observable<SubscriptionData[]> {
+    // Modo demo: retornar suscripciones mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getSubscriptionsByResident(residentId);
+    }
+
     const url = `${this.basePath}residents/${residentId}/subscriptions`;
     return this.http.get<SubscriptionData[]>(url).pipe(
       catchError(error => {
@@ -50,6 +80,11 @@ export class DeviceDataService {
       return of([] as SensorEvent[]);
     }
 
+    // Modo demo: retornar eventos mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getSensorEventsByDevice(deviceId);
+    }
+
     const url = `${this.basePath}devices/${deviceId}/events`;
     return this.http.get<SensorEvent[]>(url).pipe(
       catchError(error => {
@@ -61,6 +96,13 @@ export class DeviceDataService {
 
   getCompleteSensorData(): Observable<ResidentSensorData[]> {
     console.log('=== SERVICIO: getCompleteSensorData() iniciado ===');
+    
+    // Modo demo: retornar datos completos mock
+    if (this.demoService.isDemoMode()) {
+      console.log('=== MODO DEMO: Usando datos mock ===');
+      return this.demoService.getCompleteSensorData();
+    }
+
     return this.getProvidersProfile().pipe(
       switchMap(profile => {
         console.log('Perfil del proveedor obtenido:', profile);

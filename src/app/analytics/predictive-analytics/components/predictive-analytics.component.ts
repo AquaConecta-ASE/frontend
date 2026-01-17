@@ -1,4 +1,4 @@
-import { Component, OnInit, Injector, AfterViewInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, Injector, AfterViewInit, ViewChild, ElementRef, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PredictiveAnalyticsService } from '../services/predictive-analytics.service';
 import { Prediction, PredictionResponse, ConsumptionRecord } from '../model/prediction.model';
@@ -6,6 +6,7 @@ import { HeaderContentComponent } from '../../../public/components/header-conten
 import { DeviceDataService } from '../../../profiles/providers/services/device-data.service';
 import { ResidentSensorData } from '../../../profiles/providers/model/device-data.model';
 import { forkJoin } from 'rxjs';
+import { DemoModeService } from '../../../shared/services/demo-mode.service';
 
 import Chart from 'chart.js/auto';
 
@@ -52,6 +53,7 @@ export class PredictiveAnalyticsComponent implements OnInit, AfterViewInit, OnDe
 
   analyticsService!: PredictiveAnalyticsService;
   deviceDataService!: DeviceDataService;
+  demoService = inject(DemoModeService);
   @ViewChild('paChart', { static: false }) paChart!: ElementRef<HTMLCanvasElement>;
   private chartInstance: Chart | null = null;
 
@@ -66,6 +68,13 @@ export class PredictiveAnalyticsComponent implements OnInit, AfterViewInit, OnDe
   }
 
   ngOnInit(): void {
+    // En modo demo, no necesitamos verificar el token
+    if (this.demoService.isDemoMode()) {
+      console.log('=== PREDICTIVE ANALYTICS (DEMO MODE) ===');
+      this.loadResidents();
+      return;
+    }
+
     // Check if authentication token is available
     const token = localStorage.getItem('auth_token');
     if (!token) {

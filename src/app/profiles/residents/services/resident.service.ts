@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {catchError, retry, switchMap} from 'rxjs/operators';
 import { Resident } from '../models/resident.model';
 import { BaseService } from '../../../shared/services/base.service';
@@ -9,11 +9,14 @@ import { retryWhen, mergeMap } from 'rxjs/operators';
 import { Event } from '../models/event.model';
 import { map } from 'rxjs/operators';
 import { ProviderApiServiceService } from '../../providers/services/provider-api.service.service';
+import { DemoModeService } from '../../../shared/services/demo-mode.service';
+
 @Injectable({
   providedIn: 'root'
 })
 export class ResidentService extends BaseService<Resident> {
   private providerService = inject(ProviderApiServiceService);
+  private demoService = inject(DemoModeService);
 
   constructor(http: HttpClient) {
     super(http);
@@ -30,6 +33,12 @@ export class ResidentService extends BaseService<Resident> {
 
   // Método que obtiene residentes por provider usando el perfil
   getResidentsByProvider(): Observable<Resident[]> {
+    // Modo demo: retornar residentes mock
+    if (this.demoService.isDemoMode()) {
+      console.log('=== GET RESIDENTS BY PROVIDER (DEMO MODE) ===');
+      return this.demoService.getResidents();
+    }
+
     return this.getProvidersProfile().pipe(
       switchMap(profile => {
         console.log('Perfil obtenido:', profile);
@@ -52,15 +61,30 @@ export class ResidentService extends BaseService<Resident> {
   }
 
   getResidents(): Observable<Resident[]> {
+    // Modo demo: retornar residentes mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getResidents();
+    }
     // Usar el método específico que obtiene por provider
     return this.getResidentsByProvider();
   }
 
   getAllResidents(): Observable<Resident[]> {
+    // Modo demo: retornar residentes mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getResidents();
+    }
     return this.http.get<Resident[]>(`${this.basePath}residents`, this.httpOptions);
   }
 
   createResident(resident: any): Observable<Resident> {
+    // Modo demo: simular creación
+    if (this.demoService.isDemoMode()) {
+      console.log('=== CREATE RESIDENT (DEMO MODE) ===');
+      const newResident = { ...resident, id: Date.now() };
+      return of(newResident as Resident);
+    }
+
     // Usar el endpoint /residents/complete en lugar del endpoint base
     const url = `${this.basePath}residents/complete`;
     console.log('POST URL para crear residente:', url);
@@ -70,6 +94,18 @@ export class ResidentService extends BaseService<Resident> {
 
   // Método para obtener un residente por ID
   getResidentById(id: number): Observable<Resident> {
+    // Modo demo: buscar en datos mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getResidentById(id).pipe(
+        map(resident => {
+          if (!resident) {
+            throw new Error(`Resident with ID ${id} not found`);
+          }
+          return resident as Resident;
+        })
+      );
+    }
+
     const url = `${this.resourcePath()}/${id}`;
     console.log('URL para GET resident by ID:', url);
 
@@ -100,6 +136,19 @@ export class ResidentService extends BaseService<Resident> {
   }
 
   getAllEventsByResidentId(residentId: number): Observable<Event[]> {
+    // Modo demo: retornar eventos mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getSensorEvents().pipe(
+        map(events => events.map((event: any, index: number) => ({
+          id: event.id || index + 1,
+          event_type: event.eventType,
+          quality_value: event.qualityValue,
+          status: 'active',
+          level_value: event.levelValue
+        })))
+      );
+    }
+
     return this.http.get<Resident[]>(`${this.basePath}${this.resourceEndpoint}`, this.httpOptions).pipe(
       map((residents: any[]) => {
         const allEvents: Event[] = [];
@@ -124,10 +173,18 @@ export class ResidentService extends BaseService<Resident> {
   }
 
   updateResident(id: number, resident: Resident): Observable<Resident> {
+    // Modo demo: simular actualización
+    if (this.demoService.isDemoMode()) {
+      return of(resident);
+    }
     return this.update(id, resident);
   }
 
   deleteResident(id: number): Observable<any> {
+    // Modo demo: simular eliminación
+    if (this.demoService.isDemoMode()) {
+      return of({ success: true });
+    }
     return this.delete(id);
   }
 

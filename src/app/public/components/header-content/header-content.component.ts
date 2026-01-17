@@ -1,9 +1,10 @@
 // header-content.component.ts
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterModule,Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { TranslationService } from '../../../shared/services/translation.service';
+import { DemoModeService } from '../../../shared/services/demo-mode.service';
 
 @Component({
   selector: 'app-header-content',
@@ -17,6 +18,8 @@ import { TranslationService } from '../../../shared/services/translation.service
 export class HeaderContentComponent {
 
   username: string | null = null;
+  demoService = inject(DemoModeService);
+  isDemoMode$ = this.demoService.isDemoMode$;
 
 
   constructor(private router: Router, private translationService: TranslationService) {
@@ -61,5 +64,10 @@ export class HeaderContentComponent {
 
   translate(key: string): string {
     return this.translationService.translate(key);
+  }
+
+  exitDemoMode(): void {
+    this.demoService.deactivateDemoMode();
+    this.router.navigate(['/login']);
   }
 }

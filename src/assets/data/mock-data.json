@@ -1,0 +1,615 @@
+{
+  "provider": {
+    "id": 1,
+    "taxName": "AquaServicios Lima SAC",
+    "ruc": "20123456789",
+    "userId": 101,
+    "firstName": "Carlos",
+    "lastName": "Mendoza",
+    "email": "carlos.mendoza@aquaservicios.com",
+    "direction": "Av. La Marina 2500, San Miguel, Lima",
+    "documentNumber": "45678912",
+    "documentType": "DNI",
+    "phone": "987654321",
+    "sensors_number": 15
+  },
+  "providers": [
+    {
+      "id": 1,
+      "taxName": "AquaServicios Lima SAC",
+      "ruc": "20123456789",
+      "user_id": 101,
+      "firstName": "Carlos",
+      "lastName": "Mendoza",
+      "email": "carlos.mendoza@aquaservicios.com",
+      "direction": "Av. La Marina 2500, San Miguel, Lima",
+      "documentNumber": "45678912",
+      "documentType": "DNI",
+      "phone": 987654321,
+      "sensors_number": 15
+    },
+    {
+      "id": 2,
+      "taxName": "HidroTech Perú EIRL",
+      "ruc": "20987654321",
+      "user_id": 102,
+      "firstName": "María",
+      "lastName": "García",
+      "email": "maria.garcia@hidrotech.pe",
+      "direction": "Calle Los Álamos 450, Miraflores, Lima",
+      "documentNumber": "32165487",
+      "documentType": "DNI",
+      "phone": 912345678,
+      "sensors_number": 8
+    },
+    {
+      "id": 3,
+      "taxName": "WaterSolutions Callao SA",
+      "ruc": "20456789123",
+      "user_id": 103,
+      "firstName": "Jorge",
+      "lastName": "Vargas",
+      "email": "jorge.vargas@watersolutions.com",
+      "direction": "Jr. Saenz Peña 234, Callao",
+      "documentNumber": "78945612",
+      "documentType": "DNI",
+      "phone": 956789123,
+      "sensors_number": 12
+    }
+  ],
+  "residents": [
+    {
+      "id": 1,
+      "firstName": "Ana",
+      "lastName": "Torres",
+      "documentType": "DNI",
+      "documentNumber": "12345678",
+      "email": "ana.torres@gmail.com",
+      "direction": "Calle Las Flores 123, San Isidro",
+      "phone": "998877665",
+      "providerId": 1,
+      "userId": 201,
+      "username": "atorres",
+      "waterTankSize": 1100
+    },
+    {
+      "id": 2,
+      "firstName": "Roberto",
+      "lastName": "Sánchez",
+      "documentType": "DNI",
+      "documentNumber": "87654321",
+      "email": "roberto.sanchez@hotmail.com",
+      "direction": "Av. Primavera 456, Surco",
+      "phone": "912345678",
+      "providerId": 1,
+      "userId": 202,
+      "username": "rsanchez",
+      "waterTankSize": 2200
+    },
+    {
+      "id": 3,
+      "firstName": "Carmen",
+      "lastName": "López",
+      "documentType": "DNI",
+      "documentNumber": "45612378",
+      "email": "carmen.lopez@outlook.com",
+      "direction": "Jr. Los Pinos 789, La Molina",
+      "phone": "987123456",
+      "providerId": 1,
+      "userId": 203,
+      "username": "clopez",
+      "waterTankSize": 1500
+    },
+    {
+      "id": 4,
+      "firstName": "Luis",
+      "lastName": "Ramírez",
+      "documentType": "DNI",
+      "documentNumber": "32178945",
+      "email": "luis.ramirez@gmail.com",
+      "direction": "Calle San Martín 321, Magdalena",
+      "phone": "965874123",
+      "providerId": 1,
+      "userId": 204,
+      "username": "lramirez",
+      "waterTankSize": 1800
+    },
+    {
+      "id": 5,
+      "firstName": "Patricia",
+      "lastName": "Fernández",
+      "documentType": "DNI",
+      "documentNumber": "65498732",
+      "email": "patricia.fernandez@yahoo.com",
+      "direction": "Av. Brasil 1500, Jesús María",
+      "phone": "978654321",
+      "providerId": 1,
+      "userId": 205,
+      "username": "pfernandez",
+      "waterTankSize": 2500
+    }
+  ],
+  "waterRequests": [
+    {
+      "id": 1,
+      "residentId": 1,
+      "providerId": 1,
+      "requestedLiters": "500",
+      "status": "PENDING",
+      "delivered_at": null,
+      "emissionDate": "2026-01-15T10:30:00",
+      "resident": {
+        "id": 1,
+        "firstName": "Ana",
+        "lastName": "Torres",
+        "providerId": 1,
+        "userId": 201,
+        "username": "atorres"
+      }
+    },
+    {
+      "id": 2,
+      "residentId": 2,
+      "providerId": 1,
+      "requestedLiters": "1000",
+      "status": "IN_PROGRESS",
+      "delivered_at": null,
+      "emissionDate": "2026-01-14T14:20:00",
+      "resident": {
+        "id": 2,
+        "firstName": "Roberto",
+        "lastName": "Sánchez",
+        "providerId": 1,
+        "userId": 202,
+        "username": "rsanchez"
+      }
+    },
+    {
+      "id": 3,
+      "residentId": 3,
+      "providerId": 1,
+      "requestedLiters": "750",
+      "status": "DELIVERED",
+      "delivered_at": "2026-01-13T16:45:00",
+      "emissionDate": "2026-01-12T09:15:00",
+      "resident": {
+        "id": 3,
+        "firstName": "Carmen",
+        "lastName": "López",
+        "providerId": 1,
+        "userId": 203,
+        "username": "clopez"
+      }
+    },
+    {
+      "id": 4,
+      "residentId": 4,
+      "providerId": 1,
+      "requestedLiters": "1200",
+      "status": "PENDING",
+      "delivered_at": null,
+      "emissionDate": "2026-01-16T08:00:00",
+      "resident": {
+        "id": 4,
+        "firstName": "Luis",
+        "lastName": "Ramírez",
+        "providerId": 1,
+        "userId": 204,
+        "username": "lramirez"
+      }
+    },
+    {
+      "id": 5,
+      "residentId": 5,
+      "providerId": 1,
+      "requestedLiters": "800",
+      "status": "DELIVERED",
+      "delivered_at": "2026-01-10T11:30:00",
+      "emissionDate": "2026-01-09T15:00:00",
+      "resident": {
+        "id": 5,
+        "firstName": "Patricia",
+        "lastName": "Fernández",
+        "providerId": 1,
+        "userId": 205,
+        "username": "pfernandez"
+      }
+    }
+  ],
+  "issueReports": [
+    {
+      "id": 1,
+      "emissionDate": "2026-01-15T08:30:00",
+      "residentId": 1,
+      "title": "Fuga de agua en tubería",
+      "status": "PENDING",
+      "description": "Se detectó una fuga de agua en la tubería principal del tanque. El sensor muestra pérdida constante de nivel.",
+      "providerId": 1,
+      "firstName": "Ana",
+      "lastName": "Torres",
+      "residentAddress": "Calle Las Flores 123, San Isidro",
+      "residentPhone": 998877665,
+      "resident": {
+        "id": 1,
+        "firstName": "Ana",
+        "lastName": "Torres",
+        "providerId": 1,
+        "userId": 201,
+        "username": "atorres"
+      }
+    },
+    {
+      "id": 2,
+      "emissionDate": "2026-01-14T11:45:00",
+      "residentId": 2,
+      "title": "Sensor no funciona correctamente",
+      "status": "IN_PROGRESS",
+      "description": "El sensor de nivel de agua muestra lecturas inconsistentes. A veces marca 0% cuando el tanque tiene agua.",
+      "providerId": 1,
+      "firstName": "Roberto",
+      "lastName": "Sánchez",
+      "residentAddress": "Av. Primavera 456, Surco",
+      "residentPhone": 912345678,
+      "resident": {
+        "id": 2,
+        "firstName": "Roberto",
+        "lastName": "Sánchez",
+        "providerId": 1,
+        "userId": 202,
+        "username": "rsanchez"
+      }
+    },
+    {
+      "id": 3,
+      "emissionDate": "2026-01-13T16:20:00",
+      "residentId": 3,
+      "title": "Calidad de agua deficiente",
+      "status": "RESOLVED",
+      "description": "El agua llega con color amarillento y olor extraño. El sensor de calidad marca valores por debajo del estándar.",
+      "providerId": 1,
+      "firstName": "Carmen",
+      "lastName": "López",
+      "residentAddress": "Jr. Los Pinos 789, La Molina",
+      "residentPhone": 987123456,
+      "resident": {
+        "id": 3,
+        "firstName": "Carmen",
+        "lastName": "López",
+        "providerId": 1,
+        "userId": 203,
+        "username": "clopez"
+      }
+    },
+    {
+      "id": 4,
+      "emissionDate": "2026-01-12T09:00:00",
+      "residentId": 4,
+      "title": "Tanque con grietas",
+      "status": "PENDING",
+      "description": "Se observaron pequeñas grietas en la parte superior del tanque de agua. Se requiere inspección urgente.",
+      "providerId": 1,
+      "firstName": "Luis",
+      "lastName": "Ramírez",
+      "residentAddress": "Calle San Martín 321, Magdalena",
+      "residentPhone": 965874123,
+      "resident": {
+        "id": 4,
+        "firstName": "Luis",
+        "lastName": "Ramírez",
+        "providerId": 1,
+        "userId": 204,
+        "username": "lramirez"
+      }
+    },
+    {
+      "id": 5,
+      "emissionDate": "2026-01-11T14:30:00",
+      "residentId": 5,
+      "title": "Presión de agua baja",
+      "status": "RESOLVED",
+      "description": "La presión del agua ha disminuido significativamente en los últimos días. Dificulta el uso normal del servicio.",
+      "providerId": 1,
+      "firstName": "Patricia",
+      "lastName": "Fernández",
+      "residentAddress": "Av. Brasil 1500, Jesús María",
+      "residentPhone": 978654321,
+      "resident": {
+        "id": 5,
+        "firstName": "Patricia",
+        "lastName": "Fernández",
+        "providerId": 1,
+        "userId": 205,
+        "username": "pfernandez"
+      }
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": 1,
+      "startDate": "2025-06-01",
+      "endDate": "2026-06-01",
+      "status": "ACTIVE",
+      "deviceId": 101,
+      "residentId": 1
+    },
+    {
+      "id": 2,
+      "startDate": "2025-03-15",
+      "endDate": "2026-03-15",
+      "status": "ACTIVE",
+      "deviceId": 102,
+      "residentId": 2
+    },
+    {
+      "id": 3,
+      "startDate": "2025-08-20",
+      "endDate": "2026-08-20",
+      "status": "ACTIVE",
+      "deviceId": 103,
+      "residentId": 3
+    },
+    {
+      "id": 4,
+      "startDate": "2025-01-10",
+      "endDate": "2026-01-10",
+      "status": "EXPIRED",
+      "deviceId": 104,
+      "residentId": 4
+    },
+    {
+      "id": 5,
+      "startDate": "2025-09-05",
+      "endDate": "2026-09-05",
+      "status": "ACTIVE",
+      "deviceId": 105,
+      "residentId": 5
+    }
+  ],
+  "sensorEvents": [
+    {
+      "id": 1,
+      "eventType": "MEASUREMENT",
+      "qualityValue": "95",
+      "levelValue": "78",
+      "deviceId": 101
+    },
+    {
+      "id": 2,
+      "eventType": "MEASUREMENT",
+      "qualityValue": "88",
+      "levelValue": "65",
+      "deviceId": 101
+    },
+    {
+      "id": 3,
+      "eventType": "ALERT",
+      "qualityValue": "72",
+      "levelValue": "25",
+      "deviceId": 101
+    },
+    {
+      "id": 4,
+      "eventType": "MEASUREMENT",
+      "qualityValue": "92",
+      "levelValue": "85",
+      "deviceId": 102
+    },
+    {
+      "id": 5,
+      "eventType": "MEASUREMENT",
+      "qualityValue": "90",
+      "levelValue": "70",
+      "deviceId": 102
+    },
+    {
+      "id": 6,
+      "eventType": "MEASUREMENT",
+      "qualityValue": "97",
+      "levelValue": "92",
+      "deviceId": 103
+    },
+    {
+      "id": 7,
+      "eventType": "ALERT",
+      "qualityValue": "65",
+      "levelValue": "15",
+      "deviceId": 103
+    },
+    {
+      "id": 8,
+      "eventType": "MEASUREMENT",
+      "qualityValue": "85",
+      "levelValue": "55",
+      "deviceId": 104
+    },
+    {
+      "id": 9,
+      "eventType": "MEASUREMENT",
+      "qualityValue": "91",
+      "levelValue": "80",
+      "deviceId": 105
+    },
+    {
+      "id": 10,
+      "eventType": "MEASUREMENT",
+      "qualityValue": "89",
+      "levelValue": "72",
+      "deviceId": 105
+    }
+  ],
+  "predictions": [
+    {
+      "subscriptionId": 1,
+      "residentId": 1,
+      "predictionDate": "2026-01-16T00:00:00",
+      "dailyAverageConsumption": 150,
+      "currentWaterLevel": 780,
+      "daysUntilRunout": 5,
+      "waterRunoutDate": "2026-01-21",
+      "confidenceScore": 0.87,
+      "status": "ACTIVE",
+      "totalPredictedConsumption7Days": 1050,
+      "next7DaysPredictions": [
+        { "date": "2026-01-17", "predictedConsumption": 145, "dayOfWeek": "SATURDAY" },
+        { "date": "2026-01-18", "predictedConsumption": 160, "dayOfWeek": "SUNDAY" },
+        { "date": "2026-01-19", "predictedConsumption": 140, "dayOfWeek": "MONDAY" },
+        { "date": "2026-01-20", "predictedConsumption": 155, "dayOfWeek": "TUESDAY" },
+        { "date": "2026-01-21", "predictedConsumption": 150, "dayOfWeek": "WEDNESDAY" },
+        { "date": "2026-01-22", "predictedConsumption": 148, "dayOfWeek": "THURSDAY" },
+        { "date": "2026-01-23", "predictedConsumption": 152, "dayOfWeek": "FRIDAY" }
+      ],
+      "refillInfo": {
+        "refillsLast30Days": 3,
+        "lastRefillDate": "2026-01-10",
+        "daysSinceLastRefill": 6
+      }
+    },
+    {
+      "subscriptionId": 2,
+      "residentId": 2,
+      "predictionDate": "2026-01-16T00:00:00",
+      "dailyAverageConsumption": 200,
+      "currentWaterLevel": 1400,
+      "daysUntilRunout": 7,
+      "waterRunoutDate": "2026-01-23",
+      "confidenceScore": 0.92,
+      "status": "ACTIVE",
+      "totalPredictedConsumption7Days": 1400,
+      "next7DaysPredictions": [
+        { "date": "2026-01-17", "predictedConsumption": 195, "dayOfWeek": "SATURDAY" },
+        { "date": "2026-01-18", "predictedConsumption": 210, "dayOfWeek": "SUNDAY" },
+        { "date": "2026-01-19", "predictedConsumption": 185, "dayOfWeek": "MONDAY" },
+        { "date": "2026-01-20", "predictedConsumption": 205, "dayOfWeek": "TUESDAY" },
+        { "date": "2026-01-21", "predictedConsumption": 200, "dayOfWeek": "WEDNESDAY" },
+        { "date": "2026-01-22", "predictedConsumption": 198, "dayOfWeek": "THURSDAY" },
+        { "date": "2026-01-23", "predictedConsumption": 207, "dayOfWeek": "FRIDAY" }
+      ],
+      "refillInfo": {
+        "refillsLast30Days": 2,
+        "lastRefillDate": "2026-01-08",
+        "daysSinceLastRefill": 8
+      }
+    },
+    {
+      "subscriptionId": 3,
+      "residentId": 3,
+      "predictionDate": "2026-01-16T00:00:00",
+      "dailyAverageConsumption": 120,
+      "currentWaterLevel": 1200,
+      "daysUntilRunout": 10,
+      "waterRunoutDate": "2026-01-26",
+      "confidenceScore": 0.89,
+      "status": "ACTIVE",
+      "totalPredictedConsumption7Days": 840,
+      "next7DaysPredictions": [
+        { "date": "2026-01-17", "predictedConsumption": 115, "dayOfWeek": "SATURDAY" },
+        { "date": "2026-01-18", "predictedConsumption": 125, "dayOfWeek": "SUNDAY" },
+        { "date": "2026-01-19", "predictedConsumption": 118, "dayOfWeek": "MONDAY" },
+        { "date": "2026-01-20", "predictedConsumption": 122, "dayOfWeek": "TUESDAY" },
+        { "date": "2026-01-21", "predictedConsumption": 120, "dayOfWeek": "WEDNESDAY" },
+        { "date": "2026-01-22", "predictedConsumption": 119, "dayOfWeek": "THURSDAY" },
+        { "date": "2026-01-23", "predictedConsumption": 121, "dayOfWeek": "FRIDAY" }
+      ],
+      "refillInfo": {
+        "refillsLast30Days": 2,
+        "lastRefillDate": "2026-01-05",
+        "daysSinceLastRefill": 11
+      }
+    },
+    {
+      "subscriptionId": 5,
+      "residentId": 5,
+      "predictionDate": "2026-01-16T00:00:00",
+      "dailyAverageConsumption": 180,
+      "currentWaterLevel": 1800,
+      "daysUntilRunout": 10,
+      "waterRunoutDate": "2026-01-26",
+      "confidenceScore": 0.91,
+      "status": "ACTIVE",
+      "totalPredictedConsumption7Days": 1260,
+      "next7DaysPredictions": [
+        { "date": "2026-01-17", "predictedConsumption": 175, "dayOfWeek": "SATURDAY" },
+        { "date": "2026-01-18", "predictedConsumption": 190, "dayOfWeek": "SUNDAY" },
+        { "date": "2026-01-19", "predictedConsumption": 170, "dayOfWeek": "MONDAY" },
+        { "date": "2026-01-20", "predictedConsumption": 185, "dayOfWeek": "TUESDAY" },
+        { "date": "2026-01-21", "predictedConsumption": 180, "dayOfWeek": "WEDNESDAY" },
+        { "date": "2026-01-22", "predictedConsumption": 178, "dayOfWeek": "THURSDAY" },
+        { "date": "2026-01-23", "predictedConsumption": 182, "dayOfWeek": "FRIDAY" }
+      ],
+      "refillInfo": {
+        "refillsLast30Days": 4,
+        "lastRefillDate": "2026-01-12",
+        "daysSinceLastRefill": 4
+      }
+    }
+  ],
+  "consumptionHistory": [
+    {
+      "consumptionDate": "2026-01-15",
+      "initialLevel": 900,
+      "finalLevel": 750,
+      "consumption": 150,
+      "waterQuality": "excellent",
+      "isRefill": false,
+      "deviceId": 101
+    },
+    {
+      "consumptionDate": "2026-01-14",
+      "initialLevel": 1050,
+      "finalLevel": 900,
+      "consumption": 150,
+      "waterQuality": "good",
+      "isRefill": false,
+      "deviceId": 101
+    },
+    {
+      "consumptionDate": "2026-01-13",
+      "initialLevel": 1200,
+      "finalLevel": 1050,
+      "consumption": 150,
+      "waterQuality": "excellent",
+      "isRefill": false,
+      "deviceId": 101
+    },
+    {
+      "consumptionDate": "2026-01-12",
+      "initialLevel": 300,
+      "finalLevel": 1200,
+      "consumption": 0,
+      "waterQuality": "excellent",
+      "isRefill": true,
+      "deviceId": 101
+    },
+    {
+      "consumptionDate": "2026-01-11",
+      "initialLevel": 450,
+      "finalLevel": 300,
+      "consumption": 150,
+      "waterQuality": "good",
+      "isRefill": false,
+      "deviceId": 101
+    }
+  ],
+  "dashboardSummary": {
+    "totalProviders": 3,
+    "totalResidents": 5,
+    "totalSensors": 15,
+    "totalReports": 5,
+    "totalRequests": 5,
+    "currentMonthRevenue": 15750.00,
+    "totalRevenue": 125000.00,
+    "averageWaterQuality": 88,
+    "averageWaterLevel": 65,
+    "recentEventsCount": 10,
+    "criticalEventsCount": 2
+  },
+  "demoUser": {
+    "id": 999,
+    "username": "demo_user",
+    "email": "demo@aquaconecta.com",
+    "auth0Id": "demo|123456789",
+    "providerId": 1,
+    "firstName": "Usuario",
+    "lastName": "Demo"
+  }
+}

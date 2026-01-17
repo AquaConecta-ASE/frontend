@@ -1,14 +1,17 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap, throwError } from 'rxjs';
+import { Observable, tap, throwError, of } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
 import { Provider } from '../model/provider.model';
 import { environment } from '../../../../environments/environment';
+import { DemoModeService } from '../../../shared/services/demo-mode.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProviderApiServiceService {
   private http = inject(HttpClient);
+  private demoService = inject(DemoModeService);
   private basePath: string = environment.serverBasePath;
   private resourceEndpoint = 'providers';
 
@@ -17,6 +20,10 @@ export class ProviderApiServiceService {
   }
 
   getAllProviders(): Observable<Provider[]> {
+    // Modo demo: retornar datos mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getProviders();
+    }
     return this.http.get<Provider[]>(this.resourcePath());
   }
 
@@ -26,6 +33,16 @@ export class ProviderApiServiceService {
    * incluyendo el providerId (que es el campo 'id' de la respuesta)
    */
   getMyProfile(): Observable<any> {
+    // Modo demo: retornar perfil mock
+    if (this.demoService.isDemoMode()) {
+      console.log('=== GET MY PROFILE (DEMO MODE) ===');
+      return this.demoService.getProviderProfile().pipe(
+        tap(profile => {
+          console.log('✅ Perfil demo cargado:', profile);
+        })
+      );
+    }
+
     console.log('=== GET MY PROFILE ===');
     
     // Verificar si tenemos el token de Auth0
@@ -75,6 +92,13 @@ export class ProviderApiServiceService {
    * El backend extrae el user ID del token JWT
    */
   createProfile(profileData: any): Observable<any> {
+    // Modo demo: simular creación
+    if (this.demoService.isDemoMode()) {
+      console.log('=== CREATE PROFILE (DEMO MODE) ===');
+      console.log('Profile data (simulated):', profileData);
+      return of({ ...profileData, id: Date.now() });
+    }
+
     console.log('=== CREATE PROFILE ===');
     console.log('Profile data:', profileData);
     console.log('Endpoint: POST', `${this.basePath}profiles`);
@@ -99,6 +123,13 @@ export class ProviderApiServiceService {
    * Usa PUT /profiles (el backend extrae el user del token JWT)
    */
   updateProfile(profileData: any): Observable<any> {
+    // Modo demo: simular actualización
+    if (this.demoService.isDemoMode()) {
+      console.log('=== UPDATE PROFILE (DEMO MODE) ===');
+      console.log('Profile data (simulated):', profileData);
+      return of(profileData);
+    }
+
     console.log('=== UPDATE PROFILE ===');
     console.log('Profile data to update:', profileData);
     console.log('Request body:', JSON.stringify(profileData, null, 2));
@@ -112,6 +143,13 @@ export class ProviderApiServiceService {
    * Usa PUT /providers/{providerId}/profiles
    */
   updateProvider(providerData: any): Observable<any> {
+    // Modo demo: simular actualización
+    if (this.demoService.isDemoMode()) {
+      console.log('=== UPDATE PROVIDER (DEMO MODE) ===');
+      console.log('Provider data (simulated):', providerData);
+      return of(providerData);
+    }
+
     const storedUser = localStorage.getItem('auth_user');
     if (!storedUser) {
       return throwError(() => new Error('No user found in localStorage'));
@@ -149,6 +187,11 @@ export class ProviderApiServiceService {
    * Este método usa el ID del localStorage que puede ser el auth0 ID
    */
   getProvidersProfile(): Observable<any> {
+    // Modo demo: retornar perfil mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getProviderProfile();
+    }
+
     const storedUser = localStorage.getItem('auth_user');
     if (!storedUser) {
       return throwError(() => new Error('No user found in localStorage'));
@@ -162,12 +205,32 @@ export class ProviderApiServiceService {
   }
 
   getProviderById(id: number): Observable<Provider> {
+    // Modo demo: buscar en datos mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getProviders().pipe(
+        switchMap(providers => {
+          const provider = providers.find(p => p.id === id);
+          return provider ? of(provider) : throwError(() => new Error('Provider not found'));
+        })
+      );
+    }
+
     console.log('Getting provider with ID:', id);
     return this.http.get<Provider>(`${this.basePath}${this.resourceEndpoint}/${id}/profiles`);
   }
 
   // Método específico para admin - endpoint directo sin /profiles
   getProviderByIdForAdmin(id: number): Observable<Provider> {
+    // Modo demo: buscar en datos mock
+    if (this.demoService.isDemoMode()) {
+      return this.demoService.getProviders().pipe(
+        switchMap(providers => {
+          const provider = providers.find(p => p.id === id);
+          return provider ? of(provider) : throwError(() => new Error('Provider not found'));
+        })
+      );
+    }
+
     console.log('Getting provider with ID for admin:', id);
     return this.http.get<Provider>(`${this.basePath}${this.resourceEndpoint}/${id}`);
   }

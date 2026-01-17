@@ -1,5 +1,12 @@
 <!-- header-content.component.html -->
 <header class="app-header">
+  <!-- Demo mode banner -->
+  <div class="demo-banner" *ngIf="isDemoMode$ | async">
+    <span class="demo-badge">🔍 MODO DEMO</span>
+    <span class="demo-text">Estás viendo datos de ejemplo</span>
+    <button class="demo-exit-btn" (click)="exitDemoMode()">Salir del Demo</button>
+  </div>
+
   <div class="header-container">
     <div class="logo" (click)="navigateToDashboard()">
       <h1 class="logo-text">Aqua<span class="conecta">Conecta</span></h1>
